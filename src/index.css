@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+  /* Surface scale (slate) */
+  --color-bg: #0b1120;
+  --color-surface: #0f172a;
+  --color-surface-2: #16213c;
+  --color-border: #24304d;
+  --color-border-soft: #1c2740;
+
+  /* Text */
+  --color-ink: #f1f5f9;
+  --color-ink-muted: #94a3b8;
+  --color-ink-faint: #64748b;
+
+  /* Accent (blue) */
+  --color-accent: #3b82f6;
+  --color-accent-strong: #2563eb;
+
+  /* Status */
+  --color-blocked: #f43f5e;
+  --color-progress: #f59e0b;
+  --color-ready: #22c55e;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 600px at 78% -8%, rgba(59, 130, 246, 0.12), transparent 60%),
+    radial-gradient(900px 520px at 0% 0%, rgba(99, 102, 241, 0.08), transparent 55%),
+    var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Thin, unobtrusive scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
